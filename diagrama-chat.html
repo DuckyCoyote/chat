@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama de Flujo - Chat Socket.IO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .architecture {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .box h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .component {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .component h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .component p {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .connection {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .arrow {
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .connection-label {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .flow-section {
+            margin-top: 60px;
+        }
+
+        .flow-section h2 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+        }
+
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .step-number {
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .step-content {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .step-content h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .step-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+        }
+
+        .code-block .keyword {
+            color: #c678dd;
+        }
+
+        .code-block .string {
+            color: #98c379;
+        }
+
+        .code-block .function {
+            color: #61afef;
+        }
+
+        .events-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .event-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .event-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+        }
+
+        .event-card ul {
+            list-style: none;
+        }
+
+        .event-card li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .event-card li:before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Arquitectura del Chat en Tiempo Real</h1>
+
+        <!-- Arquitectura -->
+        <div class="architecture">
+            <!-- Cliente -->
+            <div class="box">
+                <h2>📱 CLIENTE (Angular)</h2>
+                
+                <div class="component">
+                    <h3>🎨 Chat Component</h3>
+                    <p>Interfaz visual del chat. Muestra mensajes, lista de usuarios, y permite interacción del usuario.</p>
+                </div>
+
+                <div class="component">
+                    <h3>🔧 Socket Service</h3>
+                    <p>Servicio que gestiona la conexión WebSocket. Abstrae Socket.IO y proporciona métodos y Observables.</p>
+                </div>
+
+                <div class="component">
+                    <h3>📊 Interfaces TypeScript</h3>
+                    <p>Tipos para ChatMessage, ConnectedUser, eventos, etc. Garantiza type-safety.</p>
+                </div>
+            </div>
+
+            <!-- Conexión -->
+            <div class="connection">
+                <div class="arrow">⇄</div>
+                <div class="connection-label">WebSocket</div>
+                <div class="connection-label">Bidireccional</div>
+                <div class="arrow">🔥</div>
+            </div>
+
+            <!-- Servidor -->
+            <div class="box">
+                <h2>🖥️ SERVIDOR (Node.js)</h2>
+                
+                <div class="component">
+                    <h3>🌐 Express App</h3>
+                    <p>Servidor HTTP para rutas REST y middleware (CORS, JSON parser).</p>
+                </div>
+
+                <div class="component">
+                    <h3>🔌 Socket.IO Server</h3>
+                    <p>Motor de WebSockets. Gestiona conexiones, eventos, salas, y broadcasting.</p>
+                </div>
+
+                <div class="component">
+                    <h3>💾 Data Storage</h3>
+                    <p>Map de usuarios conectados y Array de historial de mensajes (en memoria).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flujo de Conexión -->
+        <div class="flow-section">
+            <h2>🔄 Flujo de Conexión</h2>
+            <div class="flow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Usuario Ingresa Nombre</h3>
+                        <p>El usuario abre la aplicación e ingresa su nombre de usuario en el diálogo inicial.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>SocketService.connect()</h3>
+                        <p>Se ejecuta el método connect() que establece la conexión WebSocket con el servidor.</p>
+                        <div class="code-block">
+<span class="keyword">this</span>.<span class="function">socketService</span>.<span class="function">connect</span>(<span class="string">'MiNombre'</span>);
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Conexión WebSocket Establecida</h3>
+                        <p>Socket.IO establece la conexión persistente. El servidor recibe el evento 'connection'.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Evento 'join-chat'</h3>
+                        <p>El cliente emite el evento 'join-chat' con el username. El servidor registra al usuario.</p>
+                        <div class="code-block">
+<span class="keyword">socket</span>.<span class="function">emit</span>(<span class="string">'join-chat'</span>, username);
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Servidor Notifica a Todos</h3>
+                        <p>El servidor emite 'user-connected' a todos los clientes y envía el historial al nuevo usuario.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>¡Conectado!</h3>
+                        <p>El usuario ahora puede enviar y recibir mensajes en tiempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flujo de Mensaje -->
+        <div class="flow-section">
+            <h2>💬 Flujo de Envío de Mensaje</h2>
+            <div class="flow-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Usuario Escribe Mensaje</h3>
+                        <p>El usuario escribe en el textarea y presiona Enter (o click en botón).</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Component.sendMessage()</h3>
+                        <p>Se ejecuta el método del componente que llama al servicio de sockets.</p>
+                        <div class="code-block">
+<span class="keyword">this</span>.<span class="function">socketService</span>.<span class="function">sendMessage</span>(<span class="keyword">this</span>.messageText);
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Evento 'send-message'</h3>
+                        <p>El cliente emite el evento con el texto del mensaje al servidor.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Servidor Procesa Mensaje</h3>
+                        <p>El servidor valida, crea el objeto ChatMessage, y lo guarda en el historial.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Broadcasting 'new-message'</h3>
+                        <p>El servidor emite 'new-message' a TODOS los clientes conectados en la sala.</p>
+                        <div class="code-block">
+<span class="keyword">io</span>.<span class="function">to</span>(room).<span class="function">emit</span>(<span class="string">'new-message'</span>, chatMessage);
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Todos Reciben el Mensaje</h3>
+                        <p>Cada cliente suscrito al Observable recibe el mensaje y actualiza su UI instantáneamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Eventos -->
+        <div class="flow-section">
+            <h2>⚡ Eventos Principales</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <h3>Cliente → Servidor</h3>
+                    <ul>
+                        <li>join-chat</li>
+                        <li>send-message</li>
+                        <li>typing</li>
+                        <li>join-room</li>
+                        <li>leave-room</li>
+                        <li>disconnect</li>
+                    </ul>
+                </div>
+
+                <div class="event-card">
+                    <h3>Servidor → Cliente</h3>
+                    <ul>
+                        <li>user-connected</li>
+                        <li>user-disconnected</li>
+                        <li>new-message</li>
+                        <li>message-history</li>
+                        <li>users-list</li>
+                        <li>user-typing</li>
+                    </ul>
+                </div>
+
+                <div class="event-card">
+                    <h3>Características Clave</h3>
+                    <ul>
+                        <li>Comunicación bidireccional</li>
+                        <li>Baja latencia</li>
+                        <li>Reconexión automática</li>
+                        <li>Salas (rooms)</li>
+                        <li>Broadcasting</li>
+                        <li>Eventos personalizados</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

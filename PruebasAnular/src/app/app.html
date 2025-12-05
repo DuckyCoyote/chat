@@ -1,0 +1,28 @@
+<div class="chats-omnipresentes-container">
+  <div class="chats-tabs">
+    <div class="chat-tab minimizado" (click)="abrirChat()" [style.display]="(chatActivo) ? 'none' : 'flex'">
+      <div class="empresa-avatar">
+        <img src="assets/perfil-foto.jpeg" alt="foto default" class="avatar-img" />
+        <div class="mensaje-count">99</div>
+      </div>
+
+      <div class="chat-info">
+        <div class="empresa-nombre">Coppel</div>
+      </div>
+
+      <button class="btn-cerrar-tab" title="Cerrar chat">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="chat-activo">
+    <ng-container>
+      @if (chatActivo) {
+        <div class="chat-expandido">
+          <app-chat (chatActivo)="minimizarChat($event)"></app-chat>
+        </div>
+      }
+    </ng-container>
+  </div>
+</div>

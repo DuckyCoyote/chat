@@ -1,0 +1,20 @@
+#emoji {
+  position: relative;
+  #emoji-contenedor {
+    width: 50%;
+    position: absolute;
+    z-index: 10;
+    margin-top: -22.5rem;
+    margin-left: 0.5rem;
+  }
+  button {
+    display: flex;
+    outline:none;
+    cursor: pointer;
+    background: transparent;
+    border: none !important;
+    ngx-emoji {
+      outline:none;
+    }
+  }
+}

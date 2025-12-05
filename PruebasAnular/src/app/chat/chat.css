@@ -1,0 +1,263 @@
+.chat-header {
+  font-family: Montserrat, sans-serif!important;
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  border-radius: 15px 15px 0 0;
+  padding: .5rem 2rem;
+  background: #0a3d8e;
+  color: #fff;
+
+  .empresa-info {
+    img {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    color: #fff;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: .2rem solid hsla(0,0%,100%,.3);
+    box-shadow: 0 .2rem .4rem rgba(0,0,0,.2);
+    }
+  }
+
+  .chat-controles {
+    display: flex;
+    gap: .5rem;
+    
+    button {
+      font-weight: bold;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: white;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(1rem);
+
+      &:hover {
+        background: rgba(255,255,255,0.3);
+        transform: scale(1.05);
+        box-shadow: 0 .2rem .8rem rgba(0,0,0,0.2);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+
+      fa-icon {
+        font-size: 1.2rem;
+      }
+    }
+
+    .btn-cerrar-omnipresente {
+      &:hover {
+        background: rgba(220, 53, 69, 0.8);
+      }
+    }
+  }
+}
+
+#chat-mensaje {
+  font-family: Montserrat, sans-serif!important;
+  background: linear-gradient(180deg, #f5f8fa, #e8f4f8);
+  border: 1px solid #0a3d8e;
+  overflow-y: scroll;
+  height: 100%;/* Restar altura extra del input */
+  transition: height 0.2s ease; /* Transición suave */
+  
+  ul {
+    padding: 15px;
+    list-style: none;
+    margin-bottom: 0px;
+    padding-bottom: 15px;
+    margin: 0;
+  }
+
+  .message-wrapper {
+    margin-bottom: 15px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .my-message-wrapper {
+    align-items: flex-end;
+    .message-bubble {
+      border-radius: 1.8rem 1.8rem 0 1.8rem;
+    }
+  }
+
+  .other-message-wrapper {
+    align-items: flex-start;
+    .message-bubble {
+      border-radius: 1.8rem 1.8rem 1.8rem 0;
+    }
+  }
+
+  .message-bubble {
+    background-color: white;
+    padding: 1.2rem 1.6rem;
+    max-width: 70%;
+    word-wrap: break-word;
+    box-shadow: 0 .1rem .2rem rgba(0, 0, 0, 0.1);
+    border: .1rem solid #e1e8ed;
+    margin: .2rem 0;
+    .message-text {
+      color: #333;
+      font-size: 1.6rem;
+      line-height: 1.4;
+    }
+  }
+  .message-info-right {
+    text-align: right;
+    font-size: 1.1rem;
+    color: #8899a6;
+    margin-bottom: .2rem;
+    padding-right: .8rem;
+  }
+  
+  .message-info-left {
+    text-align: left;
+    font-size: 1.1rem;
+    color: #8899a6;
+    margin-top: .2rem;
+    padding-left: .8rem;
+  }
+
+  .message-info-left, .message-info-right {
+    .message-author {
+      font-weight: 500;
+      margin-right: .8rem;
+    }
+  }
+}
+
+.input-chat {
+  font-family: Montserrat, sans-serif!important;
+}
+
+.input-chat {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  display: grid;
+  align-items: flex-end;
+  grid-gap: 0.4rem;
+  grid-template-columns: auto 1fr auto;
+  
+  textarea {
+    border-style: solid;
+    outline: none;
+    align-self: flex-end;
+    resize: none; /* Evitar resize manual */
+    overflow-y: auto; /* Scroll vertical cuando exceda max-height */
+    overflow-x: hidden; /* Evitar scroll horizontal */
+    width: 100%; /* Ancho fijo al 100% del contenedor */
+    min-height: 4rem; /* Altura mínima (1 línea) */
+    max-height: 12rem; /* Altura máxima (~5 líneas con line-height 1.5) */
+    line-height: 1.5;
+    padding: .8rem 1.2rem;
+    transition: height 0.2s ease; /* Transición suave para altura */
+    font-family: inherit;
+    font-size: 1.4rem;
+    border-radius: 2rem;
+    border: 1px solid #ddd;
+    box-sizing: border-box; /* Incluir padding en el width */
+    word-wrap: break-word; /* Forzar salto de línea en palabras largas */
+    overflow-wrap: break-word; /* Salto automático de línea */
+    white-space: pre-wrap; /* Respetar saltos de línea y hacer wrap automático */
+    
+    &:focus {
+      border-color: #1ca6b5;
+      box-shadow: 0 0 0 2px rgba(28, 166, 181, 0.1);
+      outline: none;
+    }
+    
+    &:disabled {
+      background-color: #f5f5f5;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Ocultar scrollbar en algunos navegadores cuando no es necesario */
+    &::-webkit-scrollbar {
+      width: .6rem;
+    }
+    
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    
+    &::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: .3rem;
+    }
+    
+    &::-webkit-scrollbar-thumb:hover {
+      background: #aaa;
+    }
+  }
+  
+  fa-icon {
+    padding-right: 0.5rem;
+    color: orangered;
+    align-self: flex-end;
+    padding-bottom: 1rem;
+    cursor: pointer;
+    font-size: 2rem;
+    transition: all 0.2s ease;
+    
+    &:hover:not(.disabled) {
+      transform: scale(1.1);
+      color: darken(orangered, 10%);
+    }
+    
+    &.disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+}
+
+.comentario-textarea {
+  display: block;
+  background: transparent;
+  color: white;
+  border: 0rem;
+  border-color: transparent !important;
+  box-shadow: 0px 0px transparent !important;
+  &textarea {
+    outline:none;
+    border-style: solid;
+    outline:none;
+    align-self: center;
+    resize: none;
+    overflow: hidden;
+    outline:none;
+  }
+}
+
+.clearfix {
+  margin-bottom: .8rem;
+  &:last-child {
+    margin-bottom: 1rem;
+  }
+}
+
+.clearfix:after {
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}

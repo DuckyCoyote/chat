@@ -1,0 +1,118 @@
+<!-- DIALOGO DE CONEXIÓN -->
+<div class="join-dialog" *ngIf="showJoinDialog">
+  <div class="join-dialog-content">
+    <h2>🚀 Unirse al Chat</h2>
+    <p>Ingresa tu nombre para comenzar</p>
+    <input 
+      type="text" 
+      [(ngModel)]="username" 
+      placeholder="Tu nombre..."
+      (keyup.enter)="joinChat()"
+      class="username-input"
+    />
+    <button (click)="joinChat()" class="btn-join">
+      Unirse
+    </button>
+  </div>
+</div>
+
+<!-- INTERFAZ DEL CHAT -->
+<div class="chat-container" *ngIf="!showJoinDialog">
+  <!-- HEADER -->
+  <div class="chat-header">
+    <div class="empresa-info">
+      <img src="assets/perfil-foto.jpeg" alt="Foto generica" />
+      <div class="status-indicator" [class.online]="isConnected"></div>
+    </div>
+    <div class="empresa-detalles">
+      <p class="empresa-nombre">Chat en Tiempo Real</p>
+      <p class="empresa-status">
+        {{ isConnected ? connectedUsers.length + ' usuarios conectados' : 'Desconectado' }}
+      </p>
+    </div>
+
+    <div class="chat-controles">
+      <button class="btn-minimizar" title="Minimizar" (click)="minimizarChat()">
+        <fa-icon [icon]="faMinus"></fa-icon>
+      </button>
+      <button class="btn-cerrar-omnipresente" title="Desconectar" (click)="leaveChat()">
+        <fa-icon [icon]="faTimes"></fa-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- ÁREA DE MENSAJES -->
+  <div id="chat-mensaje" class="chat-messages">
+    <!-- Sin mensajes -->
+    <div class="no-messages" *ngIf="messages.length === 0">
+      <p>💬 No hay mensajes aún</p>
+      <p class="text-muted">¡Sé el primero en escribir!</p>
+    </div>
+
+    <!-- Lista de mensajes -->
+    <ul class="messages-list">
+      <li *ngFor="let message of messages" class="clearfix">
+        <!-- Mensajes propios (derecha) -->
+        <div 
+          class="message-wrapper my-message-wrapper" 
+          *ngIf="message.username === username"
+        >
+          <div class="message-bubble my-bubble">
+            <span class="message-text">{{ message.message }}</span>
+          </div>
+          <div class="message-info-right">
+            <span class="message-author">Tú</span>
+            <span class="message-time">{{ formatTime(message.timestamp) }}</span>
+          </div>
+        </div>
+
+        <!-- Mensajes de otros (izquierda) -->
+        <div 
+          class="message-wrapper other-message-wrapper" 
+          *ngIf="message.username !== username"
+        >
+          <div class="message-bubble other-bubble">
+            <span class="message-text">{{ message.message }}</span>
+          </div>
+          <div class="message-info-left">
+            <span class="message-author">{{ message.username }}</span>
+            <span class="message-time">{{ formatTime(message.timestamp) }}</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Indicador de "escribiendo..." -->
+    <div class="typing-indicator" *ngIf="typingUsers.size > 0">
+      <span>{{ getTypingText() }}</span>
+    </div>
+  </div>
+
+  <!-- ÁREA DE INPUT -->
+  <div class="input-chat">
+    <app-emoji></app-emoji>
+    <textarea 
+      rows="1" 
+      class="form-control chat-input" 
+      #chatTextarea 
+      [(ngModel)]="messageText"
+      (input)="autoResize($event); onTyping()"
+      (keydown)="onKeyPress($event)"
+      placeholder="Escribe un mensaje..."
+    ></textarea>
+    <button class="btn-send" (click)="sendMessage()" [disabled]="!messageText.trim()">
+      <fa-icon [icon]="iconEnviar"></fa-icon>
+    </button>
+  </div>
+
+  <!-- PANEL LATERAL DE USUARIOS (Opcional) -->
+  <div class="users-panel" *ngIf="connectedUsers.length > 0">
+    <h4>👥 Usuarios Conectados ({{ connectedUsers.length }})</h4>
+    <ul class="users-list">
+      <li *ngFor="let user of connectedUsers" class="user-item">
+        <span class="user-indicator">●</span>
+        <span class="user-name">{{ user.username }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

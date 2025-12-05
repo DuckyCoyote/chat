@@ -1,0 +1,17 @@
+<div id="emoji">
+  <ng-container *ngIf="verEmojis">
+    <div id="emoji-contenedor" (mouseleave)="verEmojis = false">
+      <emoji-mart
+        [style]="{ width: '288px' }"
+        [showPreview]='false'
+        [set]="'facebook'"
+        [isNative]="false"
+        [i18n]="i18n"
+        (emojiSelect)="handleClick($event)">
+      </emoji-mart>
+    </div>
+  </ng-container>
+  <button (click)="verEmojis = !verEmojis">
+    <ngx-emoji emoji="slightly_smiling_face" set="facebook" [size]="25"></ngx-emoji>
+  </button>
+</div>

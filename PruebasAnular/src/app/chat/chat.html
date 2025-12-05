@@ -1,0 +1,56 @@
+<div class="chat-header">
+  <div class="empresa-info">
+    <img src="assets/perfil-foto.jpeg" alt="Foto generica" />
+  </div>
+  <div class="empresa-detalles">
+    <p class="empresa-nombre">Coppel</p>
+  </div>
+
+  <div class="chat-controles">
+    <button class="btn-minimizar" title="Minimizar" (click)="minimizarChat()">
+      <fa-icon [icon]="faMinus"></fa-icon>
+    </button>
+    <button class="btn-cerrar-omnipresente" title="cerrar">
+      <fa-icon [icon]="faTimes"></fa-icon>
+    </button>
+  </div>
+</div>
+
+<div id="chat-mensaje">
+  <ul>
+    <li ckass="clearfix">
+      <!-- Mensajes Propios (Derecha) -->
+      <div class="message-wrapper my-message-wrapper">
+        <ng-container>
+          <div class="message-bubble my-bubble">
+            <span class="message-text">Hola Mundo</span>
+          </div>
+          <div class="message-info-right">
+            <span class="message-author">Elektra</span>
+            <span class="message-time">{{ '2025-12-02 21:35:36' }}</span>
+            <span class="message-time">{{ '2025-12-02 21:35:36' }}</span>
+          </div>
+        </ng-container>
+      </div>
+      <!-- Mensajes de otros (Izquierda) -->
+      <div class="message-wrapper other-message-wrapper">
+        <ng-container>
+          <div class="message-bubble other-bubble">
+            <span class="message-text">Hola Mundo</span>
+          </div>
+          <div class="message-info-left">
+            <span class="message-author">Coppel</span>
+            <span class="message-time">{{ '2025-12-02 21:35:36' }}</span>
+            <span class="message-time">{{ '2025-12-02 21:35:36' }}</span>
+          </div>
+        </ng-container>
+      </div>
+    </li>
+  </ul>
+</div>
+
+<div class="input-chat">
+  <app-emoji></app-emoji>
+  <textarea rows="1" class="form-control chat-input" #chatTextarea (input)="autoResize($event)"></textarea>
+  <fa-icon [icon]="iconEnviar"></fa-icon>
+</div>
